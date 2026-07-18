@@ -196,6 +196,64 @@ h2 {
   width: 320px;
 }
 
+/* ---------- レベル選択 ---------- */
+.level-select {
+  display: flex;
+  gap: 16px;
+}
+
+.level-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  width: 200px;
+  padding: 16px 14px;
+  color: #eee;
+  background: rgba(255, 255, 255, 0.06);
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.level-btn:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.level-btn.selected {
+  border-color: #e5484d;
+  background: rgba(229, 72, 77, 0.15);
+}
+
+.level-num {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.level-btn.selected .level-num {
+  color: #e5484d;
+}
+
+.level-name {
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.level-desc {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.55);
+  min-height: 28px;
+}
+
+.level-best {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.75);
+  letter-spacing: 1px;
+}
+
 .setting {
   display: flex;
   align-items: center;

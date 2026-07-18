@@ -16,10 +16,11 @@ three.js 製 FPS エイム練習ゲーム(Aimlabs Gridshot 風)。ビルド不�
 ## 構成上の注意
 
 - three.js は index.html の importmap で jsDelivr CDN から読み込み。npm / バンドラは使わず、依存を追加しない方針
-- ゲームロジックはすべて main.js に集約。バランス調整は冒頭の定数(`GAME_TIME`, `TARGET_COUNT`, `TARGET_RADIUS`, `SPAWN`, `MIN_SPACING`)を変更する
+- ゲームロジックはすべて main.js に集約。バランス調整は冒頭の定数(`GAME_TIME`, `TARGET_RADIUS`, `SPAWN`, `MIN_SPACING`, `MOVE_SPEED`, `REACT_LIFE` 等)を変更する
+- レベルは `LEVELS` 定数と `state.level`(1: Gridshot / 2: Moving / 3: Reaction)で管理。レベル別の挙動は `spawnTarget` / `onHitTarget` / メインループ内で分岐
 - 状態は `state.mode`(`menu` / `countdown` / `playing` / `paused` / `result`)で管理。画面遷移はこの値を起点に考える
 - ポーズは Pointer Lock の解除(ESC)を `pointerlockchange` で検知して発動。再開はボタン押下 → 再ロック → 同イベントで復帰する流れ
-- 設定とベストスコアは localStorage(キー: `aimlovers_settings` / `aimlovers_best`)
+- 設定は localStorage `aimlovers_settings`、ベストスコアはレベル別に `aimlovers_best_1/2/3`。旧キー `aimlovers_best` は起動時に `_1` へ移行される
 
 ## コミット・変更の方針
 

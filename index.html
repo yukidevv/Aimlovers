@@ -43,6 +43,10 @@
       <span class="hud-label">ACC</span>
       <span class="hud-value">--%</span>
     </div>
+    <div class="hud-item hidden" id="hud-combo">
+      <span class="hud-label">COMBO</span>
+      <span class="hud-value">x0</span>
+    </div>
   </div>
 
   <div id="countdown" class="hidden">3</div>
@@ -50,7 +54,29 @@
   <!-- スタートメニュー -->
   <div id="menu" class="overlay">
     <h1 class="title">Aim<span>lovers</span></h1>
-    <p class="subtitle">Gridshot スタイル エイムトレーナー</p>
+    <p class="subtitle">FPS エイムトレーナー</p>
+
+    <div class="level-select">
+      <button class="level-btn selected" data-level="1">
+        <span class="level-num">Lv.1</span>
+        <span class="level-name">Gridshot</span>
+        <span class="level-desc">静止する的を撃つ基本モード</span>
+        <span class="level-best">BEST <span class="best-val" id="best-1">0</span></span>
+      </button>
+      <button class="level-btn" data-level="2">
+        <span class="level-num">Lv.2</span>
+        <span class="level-name">Moving Targets</span>
+        <span class="level-desc">動く的を追いかける追いエイムモード</span>
+        <span class="level-best">BEST <span class="best-val" id="best-2">0</span></span>
+      </button>
+      <button class="level-btn" data-level="3">
+        <span class="level-num">Lv.3</span>
+        <span class="level-name">Reaction Targets</span>
+        <span class="level-desc">消える前に撃つ反応速度モード</span>
+        <span class="level-best">BEST <span class="best-val" id="best-3">0</span></span>
+      </button>
+    </div>
+
     <div class="settings">
       <label class="setting">
         <span>感度</span>
@@ -64,7 +90,6 @@
       </label>
     </div>
     <button id="start-btn" class="btn btn-primary">スタート</button>
-    <p class="best">ベストスコア: <span id="menu-best">0</span></p>
     <p class="hint">マウス: エイム / 左クリック: 射撃 / ESC: ポーズ</p>
   </div>
 
@@ -77,7 +102,7 @@
 
   <!-- リザルト -->
   <div id="result" class="overlay hidden">
-    <h2>RESULT</h2>
+    <h2 id="res-level">RESULT</h2>
     <div class="stats">
       <div class="stat">
         <span class="stat-label">スコア</span>
@@ -94,6 +119,24 @@
       <div class="stat">
         <span class="stat-label">ベスト</span>
         <span class="stat-value" id="res-best">0</span>
+      </div>
+      <!-- Lv.2 用 -->
+      <div class="stat hidden" id="stat-tracking">
+        <span class="stat-label">追従精度</span>
+        <span class="stat-value" id="res-tracking">--%</span>
+      </div>
+      <!-- Lv.3 用 -->
+      <div class="stat hidden" id="stat-avg-reaction">
+        <span class="stat-label">平均反応</span>
+        <span class="stat-value" id="res-avg-reaction">--ms</span>
+      </div>
+      <div class="stat hidden" id="stat-best-reaction">
+        <span class="stat-label">最速反応</span>
+        <span class="stat-value" id="res-best-reaction">--ms</span>
+      </div>
+      <div class="stat hidden" id="stat-max-combo">
+        <span class="stat-label">最大コンボ</span>
+        <span class="stat-value" id="res-max-combo">0</span>
       </div>
     </div>
     <p id="new-record" class="new-record hidden">NEW RECORD!</p>
