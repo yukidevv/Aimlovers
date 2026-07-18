@@ -2,6 +2,9 @@
 
 three.js 製の FPS 向けエイム練習ゲームです。Aimlabs 風の3つのレベルで、60 秒間エイム力を鍛えられます。
 
+![ロゴ](docs/aimlovers1.png)
+![ロゴ](docs/aimlovers2.png)
+
 ## 起動方法
 
 ```bash
