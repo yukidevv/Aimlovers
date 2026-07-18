@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aimlovers - FPS Aim Trainer</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
+      }
+    }
+  </script>
+</head>
+<body>
+  <canvas id="game"></canvas>
+
+  <!-- クロスヘア -->
+  <div id="crosshair" class="hidden">
+    <span class="ch-line ch-top"></span>
+    <span class="ch-line ch-bottom"></span>
+    <span class="ch-line ch-left"></span>
+    <span class="ch-line ch-right"></span>
+    <span class="ch-dot"></span>
+  </div>
+  <!-- ヒットマーカー -->
+  <div id="hitmarker">
+    <span></span><span></span><span></span><span></span>
+  </div>
+
+  <!-- HUD -->
+  <div id="hud" class="hidden">
+    <div class="hud-item" id="hud-score">
+      <span class="hud-label">SCORE</span>
+      <span class="hud-value">0</span>
+    </div>
+    <div class="hud-item" id="hud-timer">
+      <span class="hud-label">TIME</span>
+      <span class="hud-value">60.0</span>
+    </div>
+    <div class="hud-item" id="hud-acc">
+      <span class="hud-label">ACC</span>
+      <span class="hud-value">--%</span>
+    </div>
+  </div>
+
+  <div id="countdown" class="hidden">3</div>
+
+  <!-- スタートメニュー -->
+  <div id="menu" class="overlay">
+    <h1 class="title">Aim<span>lovers</span></h1>
+    <p class="subtitle">Gridshot スタイル エイムトレーナー</p>
+    <div class="settings">
+      <label class="setting">
+        <span>感度</span>
+        <input type="range" id="sens" min="0.2" max="3" step="0.05" value="1">
+        <span class="setting-val" id="sens-val">1.00</span>
+      </label>
+      <label class="setting">
+        <span>FOV</span>
+        <input type="range" id="fov" min="70" max="110" step="1" value="90">
+        <span class="setting-val" id="fov-val">90</span>
+      </label>
+    </div>
+    <button id="start-btn" class="btn btn-primary">スタート</button>
+    <p class="best">ベストスコア: <span id="menu-best">0</span></p>
+    <p class="hint">マウス: エイム / 左クリック: 射撃 / ESC: ポーズ</p>
+  </div>
+
+  <!-- ポーズ -->
+  <div id="pause" class="overlay hidden">
+    <h2>ポーズ中</h2>
+    <button id="resume-btn" class="btn btn-primary">再開</button>
+    <button id="quit-btn" class="btn">メニューに戻る</button>
+  </div>
+
+  <!-- リザルト -->
+  <div id="result" class="overlay hidden">
+    <h2>RESULT</h2>
+    <div class="stats">
+      <div class="stat">
+        <span class="stat-label">スコア</span>
+        <span class="stat-value" id="res-score">0</span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">命中率</span>
+        <span class="stat-value" id="res-acc">--%</span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">ショット数</span>
+        <span class="stat-value" id="res-shots">0</span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">ベスト</span>
+        <span class="stat-value" id="res-best">0</span>
+      </div>
+    </div>
+    <p id="new-record" class="new-record hidden">NEW RECORD!</p>
+    <button id="retry-btn" class="btn btn-primary">もう一度 (R)</button>
+    <button id="menu-btn" class="btn">メニューへ</button>
+  </div>
+
+  <script type="module" src="main.js"></script>
+</body>
+</html>
